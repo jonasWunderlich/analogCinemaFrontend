@@ -31,6 +31,7 @@
       <app-equipment-badges
         [items]="filmGauges$ | ngrxPush"
         label="Filmformate"
+        [variant]="cinema.images[0] ? 'onImage' : 'default'"
       />
     </div>
   </header>

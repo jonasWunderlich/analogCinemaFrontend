@@ -11,4 +11,6 @@ export class EquipmentBadgesComponent {
   readonly items = input<readonly string[] | null | undefined>([]);
   /** Accessible name of the list, e.g. "Ausstattung". */
   readonly label = input('Ausstattung');
+  /** `onImage` renders the badges for a dark photo background. */
+  readonly variant = input<'default' | 'onImage'>('default');
 }
