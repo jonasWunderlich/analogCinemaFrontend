@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { emptyAuditorium } from 'src/app/core/_models/auditorium';
 import { Projection, ProjectionCreate } from 'src/app/core/_models/projection';
 import { getByLabel, submit, typeInto } from 'src/testing/form-test-helpers';
 import { provideTestEnvironment } from 'src/testing/test-providers';
@@ -57,5 +58,59 @@ describe('ProjectionFormComponent', () => {
     fixture.detectChanges();
 
     expect(getByLabel(fixture, 'Datum').value).toBe('2026-01-05');
+  });
+
+  describe('with cinemas and auditoriums', () => {
+    const base = emptyAuditorium();
+    const filmHall = {
+      ...base,
+      id: 'a1',
+      images: [],
+      title: 'Saal 1',
+      cinemaRef: 'c1',
+      film: { ...base.film, gauges: ['35mm' as const] },
+    };
+    const otherHall = {
+      ...filmHall,
+      id: 'a2',
+      title: 'Saal X',
+      cinemaRef: 'c2',
+    };
+
+    function editProjection(changes: Partial<Projection>): void {
+      fixture.componentRef.setInput('cinemaOptions', [
+        { id: 'c1', label: 'Kino 1' },
+        { id: 'c2', label: 'Kino 2' },
+      ]);
+      fixture.componentRef.setInput('auditoriums', [filmHall, otherHall]);
+      fixture.componentRef.setInput('inputValue', {
+        id: 'p1',
+        title: 'Stalker',
+        text: '',
+        date: new Date(2026, 0, 5).toISOString(),
+        cinemaRef: 'c1',
+        auditoriumRef: 'a1',
+        ...changes,
+      } as Projection);
+      fixture.detectChanges();
+    }
+
+    it('should show the chosen auditorium of the chosen cinema', () => {
+      editProjection({});
+      expect(getByLabel(fixture, 'Saal').textContent).toContain('Saal 1');
+    });
+
+    it('should warn when the print does not fit the auditorium', () => {
+      editProjection({ format: '70mm' });
+      expect(fixture.nativeElement.textContent).toContain(
+        'Saal 1 kann laut Datenblatt kein 70 mm spielen.',
+      );
+    });
+
+    it('should accept a print the auditorium can play', () => {
+      editProjection({ format: '35mm' });
+      expect(fixture.nativeElement.querySelector('.form-warning')).toBeNull();
+      expect(getByLabel(fixture, 'Seitenverhältnis')).toBeTruthy();
+    });
   });
 });

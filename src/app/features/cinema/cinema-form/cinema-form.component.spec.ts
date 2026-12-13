@@ -64,6 +64,9 @@ describe('CinemaFormComponent', () => {
         title: 'Kino',
         postcode: '04109',
         latitude: 0,
+        country: 'DE',
+        status: 'active',
+        openedYear: undefined,
       }),
     ]);
   });
@@ -118,5 +121,17 @@ describe('CinemaFormComponent', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it('should reject an opening year in the future', async () => {
+    typeInto(getByLabel(fixture, 'Titel'), 'Kino');
+    typeInto(getByLabel(fixture, 'Eröffnungsjahr'), '2999');
+    fixture.detectChanges();
+    await submit(fixture);
+
+    expect(emitted.length).toBe(0);
+    expect(fixture.nativeElement.textContent).toContain(
+      'Das Jahr liegt in der Zukunft.',
+    );
   });
 });

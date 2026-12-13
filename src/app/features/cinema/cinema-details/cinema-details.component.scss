@@ -1,3 +1,23 @@
 .map-container {
   height: 100%;
 }
+
+.cinema__kind {
+  margin-top: -1em;
+  font-style: italic;
+}
+
+.cinema__facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25em 1em;
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 300;
+  }
+}

@@ -6,6 +6,27 @@
   <fieldset>
     <legend>Vorführung</legend>
     <app-date-field label="Datum" [formField]="projectionForm.date" />
+    <app-select-field
+      label="Kino"
+      [options]="cinemaOptions()"
+      [formField]="projectionForm.cinemaRef"
+    />
+    <app-select-field
+      label="Saal"
+      placeholder="Erst ein Kino wählen"
+      [options]="auditoriumOptions()"
+      [formField]="projectionForm.auditoriumRef"
+    />
+    <app-select-field
+      label="Veranstaltung"
+      [options]="eventOptions()"
+      [formField]="projectionForm.eventRef"
+    />
+    <app-multi-select
+      label="Charakter"
+      [options]="options.characters"
+      [formField]="projectionForm.character"
+    />
   </fieldset>
 
   <fieldset>
@@ -21,6 +42,40 @@
       [formField]="projectionForm.black"
     />
     <app-text-field label="Platzhalter" [formField]="projectionForm.agent" />
+  </fieldset>
+
+  <fieldset>
+    <legend>Kopie</legend>
+    <app-select-field
+      label="Format"
+      [options]="options.formats"
+      [formField]="projectionForm.format"
+    />
+    @if (formatWarning(); as warning) {
+      <p class="form-warning" role="status">{{ warning }}</p>
+    }
+    @if (isFilm()) {
+      <app-select-field
+        label="Seitenverhältnis"
+        [options]="options.aspectRatios"
+        [formField]="projectionForm.aspectRatio"
+      />
+      <app-select-field
+        label="Tonformat der Kopie"
+        [options]="options.soundFormats"
+        [formField]="projectionForm.soundFormat"
+      />
+    }
+    <app-select-field
+      label="Fassung"
+      [options]="options.versions"
+      [formField]="projectionForm.version"
+    />
+    <app-text-field
+      label="Herkunft der Kopie"
+      hint="Archiv, Verleih oder Sammlung"
+      [formField]="projectionForm.printSource"
+    />
   </fieldset>
 
   <button type="submit" [attr.aria-busy]="projectionForm().submitting()">

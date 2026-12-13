@@ -10,4 +10,15 @@ describe('mergeDefined', () => {
     } as never);
     expect(result).toEqual({ title: 'Kino', city: 'Leipzig', seats: 0 });
   });
+
+  it('should merge nested groups key by key and replace arrays', () => {
+    const result = mergeDefined(
+      { screen: { widthM: 0, curved: false }, gauges: ['35mm'] },
+      { screen: { widthM: 10 }, gauges: ['70mm', '16mm'] } as never,
+    );
+    expect(result).toEqual({
+      screen: { widthM: 10, curved: false },
+      gauges: ['70mm', '16mm'],
+    });
+  });
 });

@@ -4,6 +4,7 @@ import {
   OnInit,
   inject,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { PushPipe } from '@ngrx/component';
 import { Projection, ProjectionCreate } from 'src/app/core/_models/projection';
@@ -21,6 +22,16 @@ import { ProjectionEditService } from './projection-edit.service';
 export class ProjectionEditComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly service = inject(ProjectionEditService);
+
+  protected readonly cinemaOptions = toSignal(this.service.cinemaOptions$, {
+    initialValue: [],
+  });
+  protected readonly auditoriums = toSignal(this.service.auditoriums$, {
+    initialValue: [],
+  });
+  protected readonly eventOptions = toSignal(this.service.eventOptions$, {
+    initialValue: [],
+  });
 
   projection$ = this.service.activeProjection$;
 

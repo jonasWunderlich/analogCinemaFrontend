@@ -1,0 +1,27 @@
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 1rem 2rem;
+}
+
+.sheet__title {
+  margin: 0 0 0.4em;
+  font-size: 1.1em;
+  border-bottom: 2px solid var(--link-color);
+}
+
+.sheet__rows {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25em 1em;
+  margin: 0;
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 300;
+  }
+}

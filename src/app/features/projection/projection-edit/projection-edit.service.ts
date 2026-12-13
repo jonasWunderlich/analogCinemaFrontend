@@ -10,6 +10,10 @@ export class ProjectionEditService {
   private readonly store = inject(Store);
   private readonly common = inject(ProjectionService);
 
+  readonly cinemaOptions$ = this.common.cinemaOptions$;
+  readonly auditoriums$ = this.common.auditoriums$;
+  readonly eventOptions$ = this.common.eventOptions$;
+
   activeProjectionId?: string;
   activeProjection$ = this.store.select(selectActiveProjection);
 

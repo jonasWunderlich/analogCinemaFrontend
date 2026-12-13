@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PushPipe } from '@ngrx/component';
-import { Cinema } from 'src/app/core/_models/cinema';
+import { EquipmentBadgesComponent } from 'src/app/shared/view/equipment-badges/equipment-badges.component';
 import { LoadingComponent } from '../../../shared/ui/loading/loading.component';
 import { OverviewListActionsComponent } from '../../../shared/view/overview-list-actions/overview-list-actions.component';
 import { CinemaOverviewService } from './cinema-overview.service';
@@ -16,13 +16,14 @@ import { CinemaOverviewService } from './cinema-overview.service';
     LoadingComponent,
     RouterLink,
     OverviewListActionsComponent,
+    EquipmentBadgesComponent,
     PushPipe,
   ],
 })
 export class CinemaOverviewComponent {
   private readonly facade = inject(CinemaOverviewService);
 
-  cinemas$ = this.facade.cinemas$;
+  items$ = this.facade.items$;
   loading$ = this.facade.loading$;
 
   constructor() {
@@ -31,9 +32,5 @@ export class CinemaOverviewComponent {
 
   delete(id: string) {
     this.facade.delete(id);
-  }
-
-  trackByCinemaId(index: number, item: Cinema): string {
-    return item.id;
   }
 }

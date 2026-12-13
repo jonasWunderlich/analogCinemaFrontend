@@ -3,7 +3,7 @@ import { Coordinate } from 'ol/coordinate';
 export const CHAR_NUMBERS = '0123456789';
 export const CHAR_FULL = 'abcdefghijklmnopqrstuvwxyz0123456789';
 
-export function pickRandom<T>(arr: Array<T>): T {
+export function pickRandom<T>(arr: readonly T[]): T {
   return arr[mockNumber(0, arr.length - 1)];
 }
 
@@ -50,7 +50,7 @@ export function sortByISODate(time1: string, time2: string): number {
   return new Date(time1).getTime() - new Date(time2).getTime();
 }
 
-export function getRandomSubarray<T>(arr: Array<T>, size: number): Array<T> {
+export function getRandomSubarray<T>(arr: readonly T[], size: number): T[] {
   const shuffled = arr.slice(0);
   let i = arr.length,
     temp,

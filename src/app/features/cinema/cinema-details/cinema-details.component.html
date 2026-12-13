@@ -10,43 +10,110 @@
     (deleteEvent)="delete(cinema.id)"
   />
   <h2>{{ cinema.title }}</h2>
-  <img src="/assets/images/{{ cinema.images[0] }}" width="60%" alt="" />
+  <p class="cinema__kind">
+    {{ cinema.type | optionLabel: options.types }}
+    @if (cinema.status && cinema.status !== "active") {
+      <strong>({{ cinema.status | optionLabel: options.status }})</strong>
+    }
+  </p>
+  <app-equipment-badges [items]="filmGauges$ | ngrxPush" label="Filmformate" />
+
+  @if (cinema.images[0]) {
+    <img src="/assets/images/{{ cinema.images[0] }}" width="60%" alt="" />
+  }
   <p>{{ cinema.text }}</p>
-  <h3>Adresse:</h3>
+
+  <h3>Säle</h3>
+  <app-auditorium-list [auditoriums]="auditoriums$ | ngrxPush" />
+  <div *appLoggedinOnly>
+    <button
+      class="small"
+      type="button"
+      [routerLink]="['/admin', 'auditorium']"
+      [queryParams]="{ cinema: cinema.id }"
+    >
+      Saal hinzufügen
+    </button>
+  </div>
+
+  <h3>Haus</h3>
+  <dl class="cinema__facts">
+    @if (cinema.openedYear) {
+      <dt>Eröffnet</dt>
+      <dd>{{ cinema.openedYear }}</dd>
+    }
+    @if (cinema.historicBuilding) {
+      <dt>Gebäude</dt>
+      <dd>historisch / denkmalgeschützt</dd>
+    }
+    @if (cinema.operator) {
+      <dt>Betreiber</dt>
+      <dd>{{ cinema.operator }}</dd>
+    }
+    @if (cinema.amenities?.length) {
+      <dt>Ausstattung</dt>
+      <dd>{{ cinema.amenities | optionLabel: options.amenities }}</dd>
+    }
+    @if (cinema.accessibility?.length) {
+      <dt>Barrierefreiheit</dt>
+      <dd>{{ cinema.accessibility | optionLabel: options.accessibility }}</dd>
+    }
+  </dl>
+
+  <h3>Adresse</h3>
   <p>
     {{ cinema.title }}<br />
     {{ cinema.street }}<br />
     {{ cinema.postcode }} {{ cinema.city }}
+    @if (cinema.country && cinema.country !== "DE") {
+      <br />{{ cinema.country | optionLabel: options.countries }}
+    }
   </p>
-  <h3>Weiterführende Links:</h3>
-  <p>
-    Homepage:
-    <a href="{{ cinema.linkHomepage }}">{{ cinema.linkHomepage }}</a>
-  </p>
-  <p>
-    Programm:
-    <a href="{{ cinema.linkProgram }}">{{ cinema.linkProgram }}</a>
-  </p>
-  <p>
-    Öffnungszeiten:
-    <a href="{{ cinema.linkOpeningHours }}">{{ cinema.linkOpeningHours }}</a>
-  </p>
-  <p>
-    Email: <a href="mailto://{{ cinema.mail }}">{{ cinema.mail }}</a>
-  </p>
-  <p>
-    Telefon: <a href="tel://{{ cinema.phone }}">{{ cinema.phone }}</a>
-  </p>
+  @if (cinema.publicTransport) {
+    <p>ÖPNV: {{ cinema.publicTransport }}</p>
+  }
+
+  <h3>Kontakt und Links</h3>
+  <dl class="cinema__facts">
+    @if (cinema.linkHomepage) {
+      <dt>Homepage</dt>
+      <dd>
+        <a [href]="cinema.linkHomepage">{{ cinema.linkHomepage }}</a>
+      </dd>
+    }
+    @if (cinema.linkProgram) {
+      <dt>Programm</dt>
+      <dd>
+        <a [href]="cinema.linkProgram">{{ cinema.linkProgram }}</a>
+      </dd>
+    }
+    @if (cinema.linkTickets) {
+      <dt>Tickets</dt>
+      <dd>
+        <a [href]="cinema.linkTickets">{{ cinema.linkTickets }}</a>
+      </dd>
+    }
+    @if (cinema.linkOpeningHours) {
+      <dt>Öffnungszeiten</dt>
+      <dd>
+        <a [href]="cinema.linkOpeningHours">{{ cinema.linkOpeningHours }}</a>
+      </dd>
+    }
+    @if (cinema.mail) {
+      <dt>E-Mail</dt>
+      <dd>
+        <a href="mailto:{{ cinema.mail }}">{{ cinema.mail }}</a>
+      </dd>
+    }
+    @if (cinema.phone) {
+      <dt>Telefon</dt>
+      <dd>
+        <a href="tel:{{ cinema.phone }}">{{ cinema.phone }}</a>
+      </dd>
+    }
+  </dl>
 }
 
 <app-projection-list [projections]="projections$ | ngrxPush" />
 
 <app-report-list [reports]="reports$ | ngrxPush" />
-
-<!-- <ul *ngIf="events$ | ngrxPush as events">
-<li *ngFor="let event of events | ngrxPush">{{ event.title }}</li>
-</ul> -->
-
-<!-- <app-auditorium-list
-[auditoriums]="cinema.auditoriums || []"
-></app-auditorium-list> -->

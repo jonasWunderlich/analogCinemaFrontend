@@ -3,7 +3,10 @@
 import { mockAuditoriums } from '../_mock/auditorium.mock';
 import { mockCinemas } from '../_mock/cinema.mock';
 import { mockScreeningEvents } from '../_mock/event.mock';
-import { mockProjections } from '../_mock/projection.mock';
+import {
+  fitProjectionToAuditorium,
+  mockProjections,
+} from '../_mock/projection.mock';
 import { mockReports } from '../_mock/report.mocks';
 import { Auditorium } from '../_models/auditorium';
 import { Cinema } from '../_models/cinema';
@@ -11,7 +14,7 @@ import { Projection } from '../_models/projection';
 import { Report } from '../_models/report';
 import { ScreeningEventType } from '../_models/sceening-event-type';
 import { ScreeningEvent } from '../_models/screening-event';
-import { getRandomSubarray, mockNumber } from './mock-data';
+import { getRandomSubarray, mockNumber, pickRandom } from './mock-data';
 
 const MAX_CINEMAS = 100;
 const MAX_EVENTS = 20;
@@ -33,11 +36,17 @@ export function buildRefrencedApiMocks(): ReferencedMockData {
   // CREATE CINEMAS
   const allCinemas: Cinema[] = mockCinemas(MAX_CINEMAS);
   // CREATE AUDITORIUMS FOR EACH CINEMA
+  const auditoriumsByCinema = new Map<string, Auditorium[]>();
   allCinemas.forEach((cinema) => {
-    const cinemaAuditoriums = mockAuditoriums(mockNumber(1, 12), {
+    const cinemaAuditoriums = mockAuditoriums(mockNumber(1, 5), {
       cinemaRef: cinema.id,
-    });
+    }).map((auditorium, index, list) =>
+      list.findIndex((other) => other.title === auditorium.title) < index
+        ? { ...auditorium, title: `${auditorium.title} ${index + 1}` }
+        : auditorium,
+    );
     cinema.auditoriumRefs = cinemaAuditoriums.map((item) => item.id);
+    auditoriumsByCinema.set(cinema.id, cinemaAuditoriums);
     allAuditoriums = allAuditoriums.concat(cinemaAuditoriums);
   });
 
@@ -71,7 +80,13 @@ export function buildRefrencedApiMocks(): ReferencedMockData {
         new Date(event.start),
         400, // TOOD: use event end
         cinema.id,
-      );
+      ).map((projection) => ({
+        ...fitProjectionToAuditorium(
+          projection,
+          pickRandom(auditoriumsByCinema.get(cinema.id) ?? []),
+        ),
+        eventRef: event.id,
+      }));
 
       eventCinemaProjections.forEach((proj) => {
         // BUILD PROJECTION REPORT REFERENCES

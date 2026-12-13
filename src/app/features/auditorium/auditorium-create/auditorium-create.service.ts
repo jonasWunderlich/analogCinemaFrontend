@@ -6,6 +6,8 @@ import { AuditoriumService } from '../auditorium.service';
 export class AuditoriumCreateFacadeService {
   private readonly common = inject(AuditoriumService);
 
+  readonly cinemaOptions$ = this.common.cinemaOptions$;
+
   create(auditorium: AuditoriumCreate): void {
     this.common.create(auditorium);
   }

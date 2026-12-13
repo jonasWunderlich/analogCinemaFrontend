@@ -9,6 +9,10 @@ import {
 import { Cinema } from 'src/app/core/_models/cinema';
 import { enteredCinemaDetails } from 'src/app/features/cinema/cinema-details/cinema-details.actions';
 import { enteredCinemaEdit } from 'src/app/features/cinema/cinema-edit/cinema-edit.actions';
+import {
+  createAuditoriumSucceeded,
+  deleteAuditoriumSucceeded,
+} from '../auditorium-store/auditorium.actions';
 import * as CinemaActions from './cinema.actions';
 
 export const cinemaFeatureKey = 'cinema';
@@ -161,6 +165,32 @@ export const reducer = createReducer(
       },
     });
   }),
+  on(createAuditoriumSucceeded, (state: State, { auditorium }) => {
+    const cinema = state.entities[auditorium.cinemaRef];
+    return cinema
+      ? cinemaAdapter.updateOne(
+          {
+            id: cinema.id,
+            changes: {
+              auditoriumRefs: [...(cinema.auditoriumRefs ?? []), auditorium.id],
+            },
+          },
+          state,
+        )
+      : state;
+  }),
+  on(deleteAuditoriumSucceeded, (state: State, { id }) =>
+    cinemaAdapter.map(
+      (cinema) =>
+        cinema.auditoriumRefs?.includes(id)
+          ? {
+              ...cinema,
+              auditoriumRefs: cinema.auditoriumRefs.filter((ref) => ref !== id),
+            }
+          : cinema,
+      state,
+    ),
+  ),
   on(CinemaActions.updateCinemasOnMap, (state: State, action) => {
     return {
       ...state,
