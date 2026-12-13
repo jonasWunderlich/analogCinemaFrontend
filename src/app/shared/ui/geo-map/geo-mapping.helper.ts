@@ -3,7 +3,7 @@ import { Coordinate } from 'ol/coordinate';
 import { Point } from 'ol/geom';
 import VectorLayer from 'ol/layer/Vector';
 import VectorSource from 'ol/source/Vector';
-import { POINT_STYLE } from './geo-style.utilities';
+import { getPointStyle } from './geo-style.utilities';
 
 export interface GeometryObject {
   geoCoordinates: Coordinate;
@@ -36,7 +36,7 @@ export function buildVectorLayer(
 ): VectorLayer<VectorSource> {
   return new VectorLayer({
     source: new VectorSource({ features }),
-    style: POINT_STYLE,
+    style: getPointStyle(),
     className: 'mygeo',
   });
 }

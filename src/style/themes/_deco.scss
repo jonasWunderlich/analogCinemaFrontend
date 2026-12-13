@@ -1,0 +1,210 @@
+// Richtung B: Art déco – Elfenbein, Schwarz, Messing, Geometrie
+html[data-theme='deco'] {
+  --ink: #15130f;
+  --ivory: #f3ead6;
+  --ivory-2: #e9dcbf;
+  --brass: #a98443;
+  --brass-light: #d6b66f;
+  --emerald: #13453f;
+  --map-point: #13453f;
+  --map-point-stroke: #d6b66f;
+
+  body {
+    font-family: 'Josefin Sans', 'Futura', sans-serif;
+    font-size: 17px;
+    color: var(--ink);
+    background: var(--ivory);
+    --link-color: var(--emerald);
+    --link-color-hover: var(--brass);
+    --color-black: var(--ink);
+    --sidebar-color: transparent;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+  }
+
+  h2 {
+    font-family: 'Limelight', serif;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0.03em;
+    font-size: 50px;
+    margin: 0.2em 0 0.3em;
+  }
+
+  h3 {
+    font-size: 18px;
+    text-align: center;
+    margin: 2em 0 1em;
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    &::before, &::after {
+      content: '';
+      flex: 1;
+      height: 6px;
+      border-top: 1px solid var(--brass);
+      border-bottom: 1px solid var(--brass);
+    }
+  }
+
+  a { text-decoration: none; font-weight: 600; }
+
+  app-root > header {
+    text-align: center;
+    padding: 1.4em 2em 1em;
+    color: var(--ivory);
+    background:
+      // Strahlenkranz
+      repeating-conic-gradient(from 180deg at 50% 120%, rgba(214, 182, 111, 0.09) 0deg 3deg, transparent 3deg 9deg),
+      var(--ink);
+    border-bottom: 4px solid var(--brass);
+    box-shadow: 0 6px 0 -2px var(--ink), 0 8px 0 -2px var(--brass);
+
+    .brand h1 {
+      font-family: 'Limelight', serif;
+      font-weight: 400;
+      text-transform: none;
+      font-size: 52px;
+      letter-spacing: 0.06em;
+      color: var(--brass-light);
+    }
+  }
+
+  app-navigation nav {
+    color: var(--brass);
+    ul { margin: 0.4em 0; }
+    li > a[href][href] {
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: var(--ivory);
+      padding: 0 0.6em;
+    }
+    li > a[href][href]:hover { color: var(--brass-light); }
+    .active[class] a[href][href] { color: var(--brass-light); }
+    .active[class] a[href][href]::before { content: '◆ '; font-size: 0.7em; }
+  }
+
+  button {
+    font-family: 'Josefin Sans', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+    background: transparent;
+    color: var(--brass-light);
+    border: 1px solid var(--brass);
+    outline: 1px solid var(--brass);
+    outline-offset: 2px;
+    &:hover { background: var(--brass); color: var(--ink); }
+  }
+
+  main { background: var(--ivory); }
+
+  .column-one {
+    padding: 2.5em 3.2em;
+    border-right: 6px double var(--brass);
+    > i, i:first-child {
+      font-style: normal;
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      font-size: 13px;
+      color: var(--brass);
+    }
+  }
+
+  .column-two {
+    background: var(--ivory-2);
+    .ol-layer:first-child { filter: sepia(0.6) contrast(0.9) brightness(1.05); }
+  }
+
+  .c-cinema-overview__cinema {
+    position: relative;
+    padding: 1.3em 1.6em;
+    margin-bottom: 1.4em;
+    background: #fbf6ea;
+    border: 1px solid var(--brass);
+    outline: 1px solid rgba(169, 132, 67, 0.5);
+    outline-offset: -6px;
+    // Eck-Ornament
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 38px;
+      height: 38px;
+      background: repeating-linear-gradient(135deg, var(--brass) 0 1px, transparent 1px 5px);
+      clip-path: polygon(0 0, 100% 0, 100% 100%);
+    }
+    h3 {
+      font-family: 'Limelight', serif;
+      text-transform: none;
+      letter-spacing: 0.02em;
+      font-size: 28px;
+      text-align: left;
+      margin: 0 0 0.3em;
+      &::before, &::after { display: none; }
+    }
+    em { color: var(--brass); font-style: normal; text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85em; }
+  }
+
+  .badges__item {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.75em;
+    color: var(--ivory);
+    background: var(--emerald);
+    border: none;
+    border-radius: 0;
+    padding: 0.4em 0.9em 0.3em;
+    clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0 50%);
+  }
+
+  img {
+    border: 2px solid var(--ink);
+    outline: 1px solid var(--brass);
+    outline-offset: 5px;
+  }
+
+  .sheet__section {
+    padding: 1.1em 1.3em;
+    background: #fbf6ea;
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--brass);
+  }
+
+  .sheet__rows { grid-template-columns: auto minmax(0, 1fr); }
+
+  .sheet__title {
+    font-size: 14px;
+    letter-spacing: 0.25em;
+    color: var(--emerald);
+    border-bottom: 1px solid var(--brass);
+    padding-bottom: 0.4em;
+  }
+
+  .sheet__rows, .cinema__facts {
+    dt { font-size: 0.72em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--brass); padding-top: 0.2em; }
+    dd { font-weight: 400; }
+  }
+
+  app-root > footer {
+    text-align: center;
+    background: var(--ink);
+    color: var(--brass);
+    border-top: 4px solid var(--brass);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-size: 13px;
+    a { color: var(--brass-light); }
+  }
+
+  #toast-container .toast-success { background-color: var(--ink); border: 1px solid var(--brass); }
+}

@@ -15,6 +15,26 @@ export const POINT_STYLE: FlatStyleLike = {
   'circle-fill-color': POINT_COLOR,
 };
 
+/** Punktstil in der Akzentfarbe des aktiven Themes (CSS-Variable `--map-point`). */
+export function getPointStyle(): FlatStyleLike {
+  const themed =
+    typeof document === 'undefined'
+      ? ''
+      : getComputedStyle(document.documentElement)
+          .getPropertyValue('--map-point')
+          .trim();
+  const stroke = themed
+    ? getComputedStyle(document.documentElement)
+        .getPropertyValue('--map-point-stroke')
+        .trim()
+    : '';
+  return {
+    'circle-radius': POINT_SIZE,
+    'circle-fill-color': themed || POINT_COLOR,
+    ...(stroke ? { 'circle-stroke-color': stroke, 'circle-stroke-width': 2 } : {}),
+  };
+}
+
 export function getTileLayerStyle(
   style?: string,
 ): TileLayer<StadiaMaps | BingMaps | OSM> {

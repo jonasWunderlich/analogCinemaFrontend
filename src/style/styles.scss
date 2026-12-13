@@ -3,6 +3,10 @@
 @import "./toastr.scss";
 @import "./main.scss";
 @import "./mixins.scss";
+@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Limelight&family=Josefin+Sans:wght@300;400;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap");
+@import "./themes/palast";
+@import "./themes/deco";
+@import "./themes/noir";
 
 body {
   font-family: "Lora";
