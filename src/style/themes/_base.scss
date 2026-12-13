@@ -1,0 +1,310 @@
+// Gemeinsame, moderne Struktur für alle Richtungen.
+// Prototyp: `:not(#_)` hebt die Spezifität über die gekapselten Komponenten-Styles.
+html[data-theme]:not(#_) {
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    --link-color: var(--text);
+    --link-color-hover: var(--accent);
+    --color-black: var(--text);
+    --sidebar-color: transparent;
+  }
+
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+
+  a { color: inherit; text-decoration: none; transition: color 0.15s; }
+  a:visited { color: inherit; }
+  a:hover { color: var(--accent); }
+  p a, dd a { color: var(--accent); }
+
+  h2 {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    font-size: clamp(40px, 4.2vw, 60px);
+    line-height: 1.02;
+    margin: 0.15em 0 0.5em;
+  }
+
+  h3 {
+    font-family: var(--h3-font);
+    font-weight: var(--h3-weight);
+    letter-spacing: -0.015em;
+    font-size: 24px;
+    line-height: 1.2;
+    margin: 2.2em 0 0.8em;
+  }
+
+  h4 { font-size: 16px; font-weight: 600; }
+
+  button {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border: 0;
+    border-radius: var(--radius-pill);
+    padding: 11px 18px;
+    margin: 0;
+    transition: filter 0.15s, transform 0.15s;
+    &:hover { background: var(--accent); filter: brightness(1.08); }
+    &:active { transform: translateY(1px); }
+    &:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  }
+
+  // Kopfzeile: kompakt, Marke links, Navigation, Aktion rechts
+  app-root > header {
+    position: relative;
+    z-index: 10;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    height: 68px;
+    padding: 0 32px;
+    background: var(--header-bg);
+    backdrop-filter: saturate(1.4) blur(16px);
+    border-bottom: 1px solid var(--line);
+
+    .brand h1 {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      letter-spacing: var(--display-tracking);
+      font-size: 24px;
+      margin: 0;
+      color: var(--text);
+    }
+  }
+
+  app-navigation {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    nav ul { margin: 0; display: flex; align-items: center; gap: 4px; }
+    li { font-size: 0; color: transparent; } // Trennstriche ausblenden
+    li > a[href][href] {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      transition: color 0.15s, background 0.15s;
+    }
+    li > a[href][href]:hover { color: var(--text); background: var(--surface-2); }
+    .active[class] a[href][href] { color: var(--text); background: var(--surface-2); }
+  }
+
+  main { background: var(--page-glow), var(--bg); }
+
+  .c__layout { gap: 0; }
+
+  .column-one {
+    width: 56%;
+    padding: 40px clamp(24px, 4vw, 56px) 64px;
+
+    > * > i:first-child {
+      display: inline-block;
+      font-style: normal;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+  }
+
+  .column-two {
+    margin: 16px 16px 16px 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--map-bg);
+    border: 1px solid var(--line);
+    .ol-layer:first-child { filter: var(--map-filter); }
+    .ol-zoom { top: 12px; left: 12px; background: none; }
+    .ol-zoom button, .ol-attribution button {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      width: 32px;
+      height: 32px;
+      font-size: 18px;
+      padding: 0;
+      margin: 2px;
+    }
+  }
+
+  // Kinoliste: Bildkarten im Raster
+  .c-cinema-overview__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    gap: 20px;
+  }
+
+  .c-cinema-overview__cinema {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    &:hover { transform: translateY(-3px); }
+    &:hover img { transform: scale(1.04); }
+  }
+
+  .c-cinema-overview__media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 50% 110%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 60%),
+      var(--surface-2);
+    img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+  }
+
+  .c-cinema-overview__body {
+    padding: 16px 18px 18px;
+    h3 { font-size: 21px; margin: 2px 0 2px; }
+    p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+  }
+
+  .c-cinema-overview__type {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  // Badges als ruhige Chips
+  .badges { gap: 6px; margin: 8px 0; }
+  .badges__item {
+    font-family: var(--font-value);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    padding: 4px 10px;
+  }
+
+  // Kino-Detail: Hero mit Bild und Titel darüber
+  .cinema__hero {
+    position: relative;
+    margin: 12px 0 28px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+  .cinema__hero-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+  }
+  .cinema__hero:has(img)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.78));
+  }
+  .cinema__hero-text { padding: 24px 28px; }
+  .cinema__hero:has(img) .cinema__hero-text {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    color: #fff;
+    h2 { color: #fff; margin: 0.1em 0 0.35em; }
+    .badges__item {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+    }
+  }
+  .cinema__kind { margin: 0; font-style: normal; font-size: 14px; opacity: 0.85; }
+
+  // Säle als Karten
+  .auditorium-list { display: grid; gap: 10px; margin: 0; }
+  .auditorium-list__item {
+    margin: 0;
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    strong { font-size: 17px; font-weight: 600; }
+    .badges { margin-bottom: 0; }
+  }
+
+  // Fakten- und Datenblatt-Zeilen mit Haarlinien
+  .cinema__facts, .sheet__rows {
+    gap: 0 24px;
+    dt, dd { padding: 10px 0; border-bottom: 1px solid var(--line); margin: 0; }
+    dt { font-weight: 400; font-size: 14px; color: var(--muted); }
+    dd { font-family: var(--font-value); font-weight: 400; font-size: 14px; color: var(--text); }
+  }
+
+  .sheet { gap: 16px; align-items: start; }
+  .sheet__section {
+    padding: 20px 22px 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    dl > dt:last-of-type, dl > dd:last-of-type { border-bottom: 0; }
+  }
+  .sheet__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 6px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    border: 0;
+    padding: 0;
+    &::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+  }
+
+  .auditorium__cinema { margin-top: -0.6em; font-style: normal; color: var(--muted); }
+
+  app-root > footer {
+    flex-shrink: 0;
+    background: var(--bg);
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    padding: 14px 32px;
+    a { color: var(--muted); }
+  }
+
+  .lds-grid div { background: var(--accent); }
+
+  #toast-container > div {
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow);
+    opacity: 1;
+  }
+}

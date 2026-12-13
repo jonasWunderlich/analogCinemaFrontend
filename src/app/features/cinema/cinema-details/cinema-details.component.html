@@ -9,18 +9,31 @@
     [id]="cinema.id"
     (deleteEvent)="delete(cinema.id)"
   />
-  <h2>{{ cinema.title }}</h2>
-  <p class="cinema__kind">
-    {{ cinema.type | optionLabel: options.types }}
-    @if (cinema.status && cinema.status !== "active") {
-      <strong>({{ cinema.status | optionLabel: options.status }})</strong>
+  <header class="cinema__hero">
+    @if (cinema.images[0]) {
+      <img
+        class="cinema__hero-img"
+        src="/assets/images/{{ cinema.images[0] }}"
+        alt=""
+      />
     }
-  </p>
-  <app-equipment-badges [items]="filmGauges$ | ngrxPush" label="Filmformate" />
-
-  @if (cinema.images[0]) {
-    <img src="/assets/images/{{ cinema.images[0] }}" width="60%" alt="" />
-  }
+    <div class="cinema__hero-text">
+      <p class="cinema__kind">
+        {{ cinema.type | optionLabel: options.types }}
+        @if (cinema.city) {
+          · {{ cinema.city }}
+        }
+        @if (cinema.status && cinema.status !== "active") {
+          <strong>({{ cinema.status | optionLabel: options.status }})</strong>
+        }
+      </p>
+      <h2>{{ cinema.title }}</h2>
+      <app-equipment-badges
+        [items]="filmGauges$ | ngrxPush"
+        label="Filmformate"
+      />
+    </div>
+  </header>
   <p>{{ cinema.text }}</p>
 
   <h3>Säle</h3>
