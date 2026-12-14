@@ -7,13 +7,29 @@ import { FlatStyleLike } from 'ol/style/flat';
 const BING_API_KEY =
   'Av5DvwITrvFW_vvHUW32CO3HtW6GY9PWmMMiBVwdz9JzDDCdbPiBvMSYDC-WO_y3';
 const POINT_SIZE = 9;
-const POINT_COLOR = 'rgb(255, 77, 0)';
-const POINT_COLOR_HOVER = 'rgb(255, 77, 88)';
+const POINT_COLOR_FALLBACK = 'rgb(140, 28, 44)';
 
-export const POINT_STYLE: FlatStyleLike = {
-  'circle-radius': POINT_SIZE,
-  'circle-fill-color': POINT_COLOR,
-};
+/** Reads a design token (CSS custom property) from the document root. */
+function readToken(name: string): string {
+  if (typeof document === 'undefined') {
+    return '';
+  }
+  return getComputedStyle(document.documentElement)
+    .getPropertyValue(name)
+    .trim();
+}
+
+/** Point style in the accent colour of the design tokens (`--map-point`). */
+export function getPointStyle(): FlatStyleLike {
+  const stroke = readToken('--map-point-stroke');
+  return {
+    'circle-radius': POINT_SIZE,
+    'circle-fill-color': readToken('--map-point') || POINT_COLOR_FALLBACK,
+    ...(stroke
+      ? { 'circle-stroke-color': stroke, 'circle-stroke-width': 2 }
+      : {}),
+  };
+}
 
 export function getTileLayerStyle(
   style?: string,

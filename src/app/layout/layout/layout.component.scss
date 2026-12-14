@@ -1,17 +1,20 @@
-@import "/src/style/mixins.scss";
-
 .c__layout {
   display: flex;
   height: 100%;
 }
 
 .column-one {
-  padding: 2em;
-  width: 50%;
-  background-color: var(--sidebar-color);
-  overflow: scroll;
+  box-sizing: border-box;
+  width: 56%;
+  padding: var(--space-10) clamp(var(--space-6), 4vw, 3.5rem) var(--space-16);
+  overflow: auto;
 }
 
 .column-two {
   flex-grow: 1;
+  margin: var(--space-4) var(--space-4) var(--space-4) 0;
+  overflow: hidden;
+  background: var(--map-bg);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
 }
