@@ -1,3 +1,7 @@
 <i>Formular</i>
-<h2>Saal erstellen</h2>
-<app-auditorium-form (submitEvent)="create($event)" />
+<h2>Kinosaal erstellen</h2>
+<app-auditorium-form
+  [cinemaOptions]="cinemaOptions()"
+  [cinemaRef]="cinemaRef()"
+  (submitEvent)="create($event)"
+/>

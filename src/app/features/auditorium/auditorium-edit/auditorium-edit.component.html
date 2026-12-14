@@ -1,0 +1,10 @@
+<i>Formular</i>
+<h2>Kinosaal bearbeiten</h2>
+@if (auditorium$ | ngrxPush; as auditorium) {
+  <app-auditorium-form
+    [inputValue]="auditorium"
+    [cinemaOptions]="cinemaOptions()"
+    (submitEvent)="update($event)"
+    (deleteEvent)="delete($event)"
+  />
+}

@@ -26,18 +26,23 @@ export abstract class GenericContentFormComponent<
   readonly editMode = computed(() => !!this.inputValue()?.id);
 
   /**
-   * Creates the writable form model. Only the keys of `defaults` are taken
-   * from `inputValue`, and `null`/`undefined` fall back to the default, so
-   * every field always has a defined value.
+   * Creates the writable form model. `defaults` may be a function, so
+   * defaults can depend on other inputs (it is re-evaluated when they change). Only the keys of `defaults` are taken
+   * from `inputValue` (recursively for nested groups), and `null`/`undefined`
+   * fall back to the default, so every field always has a defined value.
    */
   protected createModel<M extends object>(
-    defaults: M,
+    defaults: M | (() => M),
     fromInput: (value: T) => Partial<M> = (value) =>
       value as unknown as Partial<M>,
   ): WritableSignal<M> {
     return linkedSignal(() => {
+      const base =
+        typeof defaults === 'function' ? (defaults as () => M)() : defaults;
       const value = this.inputValue();
-      return value ? mergeDefined(defaults, fromInput(value)) : { ...defaults };
+      return value
+        ? mergeDefined(base, fromInput(value))
+        : structuredClone(base);
     });
   }
 
@@ -56,9 +61,17 @@ export function mergeDefined<M extends object>(
   const result = { ...defaults };
   for (const key of Object.keys(defaults) as (keyof M)[]) {
     const value = source[key];
-    if (value !== undefined && value !== null) {
-      result[key] = value as M[keyof M];
-    }
+    if (value === undefined || value === null) continue;
+    const fallback = defaults[key];
+    result[key] = (
+      isPlainObject(fallback) && isPlainObject(value)
+        ? mergeDefined(fallback, value as Partial<typeof fallback>)
+        : value
+    ) as M[keyof M];
   }
   return result;
+}
+
+function isPlainObject(value: unknown): value is object {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

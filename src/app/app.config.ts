@@ -22,6 +22,7 @@ import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { provideToastr } from 'ngx-toastr';
 import { environment } from 'src/environments/environment';
+import { provideAuditoriumStore } from './+state/auditorium-store/auditorium.providers';
 import { provideCinemaStore } from './+state/cinema-store/cinema.providers';
 import { provideMovieStore } from './+state/movie-store/movie.providers';
 import { provideProjectionStore } from './+state/projection-store/projection.providers';
@@ -87,6 +88,7 @@ export const appConfig: ApplicationConfig = {
     provideScreeningEventStore(),
     provideMovieStore(),
     provideCinemaStore(),
+    provideAuditoriumStore(),
     provideProjectionStore(),
     provideToastr({
       timeOut: 10000,

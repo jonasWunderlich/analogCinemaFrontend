@@ -1,7 +1,16 @@
-<form [formRoot]="auditoriumForm" aria-label="Saal">
+<button class="small" type="button" [routerLink]="['/cinema']">
+  Abbrechen
+</button>
+
+<form [formRoot]="auditoriumForm" aria-label="Kinosaal">
   <fieldset>
-    <legend>Main</legend>
-    <app-text-field label="Title" [formField]="auditoriumForm.title" />
+    <legend>Allgemein</legend>
+    <app-text-field label="Name" [formField]="auditoriumForm.title" />
+    <app-select-field
+      label="Kino"
+      [options]="cinemaOptions()"
+      [formField]="auditoriumForm.cinemaRef"
+    />
     <app-textarea-field
       label="Beschreibung"
       [formField]="auditoriumForm.text"
@@ -9,31 +18,194 @@
   </fieldset>
 
   <fieldset>
-    <legend>Saal</legend>
-    <app-text-field label="Screen" [formField]="auditoriumForm.screen" />
-    <app-number-field label="Sitze" [formField]="auditoriumForm.seats" />
-    <app-multi-select
-      label="Besonderheiten"
-      [options]="attributeOptions"
-      [formField]="auditoriumForm.attributes"
+    <legend>Leinwand</legend>
+    <div class="form-row">
+      <app-number-field
+        label="Breite (m)"
+        [step]="0.1"
+        [formField]="auditoriumForm.screen.widthM"
+      />
+      <app-number-field
+        label="Höhe (m)"
+        [step]="0.1"
+        [formField]="auditoriumForm.screen.heightM"
+      />
+    </div>
+    <app-select-field
+      label="Natives Format"
+      hint="Das Seitenverhältnis, das die Leinwand voll ausfüllt."
+      [options]="options.aspectRatios"
+      [formField]="auditoriumForm.screen.nativeAspect"
+    />
+    <app-select-field
+      label="Maskierung"
+      [options]="options.masking"
+      [formField]="auditoriumForm.screen.masking"
+    />
+    <app-select-field
+      label="Oberfläche"
+      [options]="options.surfaces"
+      [formField]="auditoriumForm.screen.surface"
+    />
+    <app-checkbox-field
+      label="Perforiert (Lautsprecher hinter der Leinwand)"
+      [formField]="auditoriumForm.screen.perforated"
+    />
+    <app-checkbox-field
+      label="Gekrümmte Leinwand"
+      [formField]="auditoriumForm.screen.curved"
     />
   </fieldset>
 
   <fieldset>
-    <legend>Technik</legend>
+    <legend>Filmprojektion</legend>
     <app-multi-select
-      label="Projektoren"
-      [options]="projectorOptions"
-      [formField]="auditoriumForm.projectors"
+      label="Filmformate"
+      hint="Leer lassen, wenn der Saal keine Filmkopien spielen kann."
+      [options]="options.gauges"
+      [formField]="auditoriumForm.film.gauges"
+    />
+    @if (hasFilm()) {
+      <div class="form-row">
+        <app-number-field
+          label="Anzahl Projektoren"
+          [formField]="auditoriumForm.film.projectorCount"
+        />
+        <app-text-field
+          label="Projektormodell"
+          hint="z. B. Philips DP70, Kinoton FP30D"
+          [formField]="auditoriumForm.film.projectorModel"
+        />
+      </div>
+      <app-select-field
+        label="Betriebsart"
+        [options]="options.modes"
+        [formField]="auditoriumForm.film.mode"
+      />
+      <app-select-field
+        label="Lichtquelle"
+        [options]="options.filmLightSources"
+        [formField]="auditoriumForm.film.lightSource"
+      />
+      <app-multi-select
+        label="Seitenverhältnisse"
+        hint="Formate, für die Bildfenster und Objektive vorhanden sind."
+        [options]="options.aspectRatios"
+        [formField]="auditoriumForm.film.aspectRatios"
+      />
+      <app-multi-select
+        label="Tonformate der Kopie"
+        [options]="options.filmSoundFormats"
+        [formField]="auditoriumForm.film.soundFormats"
+      />
+      <app-checkbox-field
+        label="Variable Geschwindigkeit (Stummfilm)"
+        [formField]="auditoriumForm.film.variableSpeed"
+      />
+      <app-checkbox-field
+        label="Für Nitratfilm zugelassen"
+        [formField]="auditoriumForm.film.nitrate"
+      />
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend>Digitalprojektion</legend>
+    <app-select-field
+      label="DCP-Auflösung"
+      placeholder="Kein DCP"
+      [options]="options.resolutions"
+      [formField]="auditoriumForm.digital.resolution"
+    />
+    @if (hasDigital()) {
+      <app-select-field
+        label="Lichtquelle"
+        [options]="options.digitalLightSources"
+        [formField]="auditoriumForm.digital.lightSource"
+      />
+      <app-text-field
+        label="Projektormodell"
+        hint="z. B. Barco DP4K-32B"
+        [formField]="auditoriumForm.digital.projectorModel"
+      />
+      <app-multi-select
+        label="3D-Systeme"
+        [options]="options.threeD"
+        [formField]="auditoriumForm.digital.threeD"
+      />
+      <app-checkbox-field
+        label="High Frame Rate (48/60 fps)"
+        [formField]="auditoriumForm.digital.hfr"
+      />
+    }
+    <app-multi-select
+      label="Weitere Zuspielung"
+      [options]="options.otherPlayback"
+      [formField]="auditoriumForm.digital.otherPlayback"
+    />
+  </fieldset>
+
+  <fieldset>
+    <legend>Ton</legend>
+    <app-select-field
+      label="Kanal-Layout"
+      [options]="options.channels"
+      [formField]="auditoriumForm.sound.channels"
     />
     <app-multi-select
-      label="Tontechnik"
-      [options]="soundOptions"
-      [formField]="auditoriumForm.sound"
+      label="Immersiver Ton"
+      [options]="options.immersive"
+      [formField]="auditoriumForm.sound.immersive"
+    />
+    <app-text-field
+      label="Tonprozessor"
+      hint="z. B. Dolby CP650"
+      [formField]="auditoriumForm.sound.processor"
+    />
+  </fieldset>
+
+  <fieldset>
+    <legend>Sitze</legend>
+    <div class="form-row">
+      <app-number-field
+        label="Plätze"
+        [formField]="auditoriumForm.seating.seats"
+      />
+      <app-number-field
+        label="Rollstuhlplätze"
+        [formField]="auditoriumForm.seating.wheelchairSpaces"
+      />
+    </div>
+    <app-select-field
+      label="Anordnung"
+      [options]="options.layouts"
+      [formField]="auditoriumForm.seating.layout"
+    />
+    <app-multi-select
+      label="Sitzarten"
+      [options]="options.seatTypes"
+      [formField]="auditoriumForm.seating.seatTypes"
+    />
+  </fieldset>
+
+  <fieldset>
+    <legend>Zugänglichkeit und Ausstattung</legend>
+    <app-multi-select
+      label="Zugänglichkeit und Hörhilfen"
+      [options]="options.accessibility"
+      [formField]="auditoriumForm.accessibility"
+    />
+    <app-multi-select
+      label="Ausstattung"
+      [options]="options.features"
+      [formField]="auditoriumForm.features"
     />
   </fieldset>
 
   <button type="submit" [attr.aria-busy]="auditoriumForm().submitting()">
     Speichern
   </button>
+  @if (editMode()) {
+    <button type="button" (click)="delete()">Löschen</button>
+  }
 </form>

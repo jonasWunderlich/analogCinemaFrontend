@@ -1,11 +1,15 @@
-<h3>Kinosäle</h3>
-<ul>
-  @for (auditorium of auditoriums(); track auditorium) {
-    <li>
-      <strong>{{ auditorium.title }}:</strong> Plätze: {{ auditorium.seats }} |
-      Leinwand: {{ auditorium.screen }} | Projektoren
-      {{ auditorium.projectors }} | Sound: {{ auditorium.sound }} | Attribute:
-      {{ auditorium.attributes }}
+<ul class="auditorium-list">
+  @for (item of items(); track item.auditorium.id) {
+    <li class="auditorium-list__item">
+      <a [routerLink]="['/', 'auditorium', item.auditorium.id]">
+        <strong>{{ item.auditorium.title }}</strong>
+      </a>
+      <app-equipment-badges
+        [items]="item.highlights"
+        [label]="'Ausstattung ' + item.auditorium.title"
+      />
     </li>
+  } @empty {
+    <li>Noch keine Säle erfasst.</li>
   }
 </ul>

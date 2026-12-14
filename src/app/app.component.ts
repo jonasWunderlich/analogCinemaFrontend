@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { Store } from '@ngrx/store';
+import { loadAuditoriums } from './+state/auditorium-store/auditorium.actions';
 import { loadCinemas } from './+state/cinema-store/cinema.actions';
 import { loadProjections } from './+state/projection-store/projection.actions';
 import { loadReports } from './+state/report-store/report.actions';
@@ -28,6 +29,7 @@ export class AppComponent {
     this.store.dispatch(loadScreeningEvents());
     this.store.dispatch(loadProjections());
     this.store.dispatch(loadCinemas());
+    this.store.dispatch(loadAuditoriums());
     this.store.dispatch(loadReports());
   }
 }

@@ -4,17 +4,44 @@
 @if (loading$ | ngrxPush) {
   <app-loading title="Kinos werden geladen..." />
 }
-@for (cinema of cinemas$ | ngrxPush; track trackByCinemaId($index, cinema)) {
-  <div class="c-cinema-overview__cinema">
-    <a [routerLink]="['/', 'cinema', cinema.id]"
-      ><h3>{{ cinema.title }}</h3></a
-    >
-    <p>{{ cinema.street }}</p>
-    <p>{{ cinema.postcode }} {{ cinema.city }}</p>
-    <app-overview-list-actions
-      path="cinema"
-      [id]="cinema.id"
-      (deleteEvent)="delete(cinema.id)"
-    />
-  </div>
-}
+<div class="c-cinema-overview__grid">
+  @for (item of items$ | ngrxPush; track item.cinema.id) {
+    <article class="c-cinema-overview__cinema">
+      <a
+        class="c-cinema-overview__media"
+        [routerLink]="['/', 'cinema', item.cinema.id]"
+        tabindex="-1"
+        aria-hidden="true"
+      >
+        @if (item.cinema.images[0]) {
+          <img
+            src="/assets/images/{{ item.cinema.images[0] }}"
+            alt=""
+            loading="lazy"
+          />
+        }
+      </a>
+      <div class="c-cinema-overview__body">
+        @if (item.type) {
+          <span class="c-cinema-overview__type">{{ item.type }}</span>
+        }
+        <a [routerLink]="['/', 'cinema', item.cinema.id]"
+          ><h3>{{ item.cinema.title }}</h3></a
+        >
+        <p>
+          {{ item.cinema.city }}
+          @if (item.auditoriumCount) {
+            · {{ item.auditoriumCount }}
+            {{ item.auditoriumCount === 1 ? "Saal" : "Säle" }}
+          }
+        </p>
+        <app-equipment-badges [items]="item.filmGauges" label="Filmformate" />
+        <app-overview-list-actions
+          path="cinema"
+          [id]="item.cinema.id"
+          (deleteEvent)="delete(item.cinema.id)"
+        />
+      </div>
+    </article>
+  }
+</div>

@@ -1,0 +1,11 @@
+@if (items()?.length) {
+  <ul
+    class="badges"
+    [class.badges--on-image]="variant() === 'onImage'"
+    [attr.aria-label]="label()"
+  >
+    @for (item of items() ?? []; track item) {
+      <li class="badges__item">{{ item }}</li>
+    }
+  </ul>
+}

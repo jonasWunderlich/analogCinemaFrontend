@@ -1,8 +1,15 @@
 import { uniqueId } from 'lodash-es';
+import { Auditorium } from '../_models/auditorium';
 import { DeepPartial } from '../_models/deep-partial.type';
 import { Projection } from '../_models/projection';
+import { ProjectionCharacter } from '../_models/projection-character';
+import {
+  LANGUAGE_VERSIONS,
+  ProjectionFormat,
+} from '../_models/projection-options';
 import {
   addDays,
+  getRandomSubarray,
   mockNumber,
   pickRandom,
   randomDate,
@@ -48,11 +55,56 @@ export function mockProjection(
     text: PROJECTION_DEFAULT_VALUES.text,
     agent: PROJECTION_DEFAULT_VALUES.agent,
     black: pickRandom([true, false]) || false,
+    character: getRandomSubarray(
+      Object.values(ProjectionCharacter),
+      pickRandom([0, 0, 1, 2]),
+    ),
+    version: pickRandom(LANGUAGE_VERSIONS).id,
+    printSource: pickRandom(MOCKED_PRINT_SOURCES),
   };
   return {
     ...defaultValues,
     ...projectionValues,
   } as Projection;
+}
+
+const MOCKED_PRINT_SOURCES = [
+  'Archivkopie',
+  'Verleihkopie',
+  'Sammlerkopie',
+  'Kinematheksbestand',
+  'Restaurierte Kopie',
+];
+
+/**
+ * Fills the technical fields of a projection so that they fit the given
+ * auditorium: a film print in a gauge the booth can project (preferring
+ * film over DCP), with one of its aspect ratios and sound formats.
+ */
+export function fitProjectionToAuditorium(
+  projection: Projection,
+  auditorium: Auditorium,
+): Projection {
+  const formats: ProjectionFormat[] = [
+    ...auditorium.film.gauges,
+    ...auditorium.film.gauges,
+    ...(auditorium.digital.resolution ? (['dcp'] as const) : []),
+  ];
+  const format = formats.length ? pickRandom(formats) : 'video';
+  const isFilm = auditorium.film.gauges.some((gauge) => gauge === format);
+  return {
+    ...projection,
+    auditoriumRef: auditorium.id,
+    format,
+    aspectRatio:
+      isFilm && auditorium.film.aspectRatios.length
+        ? pickRandom(auditorium.film.aspectRatios)
+        : '',
+    soundFormat:
+      isFilm && auditorium.film.soundFormats.length
+        ? pickRandom(auditorium.film.soundFormats)
+        : '',
+  };
 }
 
 /**

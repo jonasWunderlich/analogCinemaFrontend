@@ -8,6 +8,7 @@ import { provideEffects } from '@ngrx/effects';
 import { provideRouterStore } from '@ngrx/router-store';
 import { provideStore } from '@ngrx/store';
 import { provideToastr } from 'ngx-toastr';
+import { provideAuditoriumStore } from 'src/app/+state/auditorium-store/auditorium.providers';
 import { provideCinemaStore } from 'src/app/+state/cinema-store/cinema.providers';
 import { provideMovieStore } from 'src/app/+state/movie-store/movie.providers';
 import { provideProjectionStore } from 'src/app/+state/projection-store/projection.providers';
@@ -34,6 +35,7 @@ export function provideTestEnvironment(): (Provider | EnvironmentProviders)[] {
     provideScreeningEventStore(),
     provideMovieStore(),
     provideCinemaStore(),
+    provideAuditoriumStore(),
     provideProjectionStore(),
     provideToastr(),
     AnalogKinoBackendService,

@@ -1,3 +1,8 @@
 <i>Formular</i>
 <h2>Projektion erstellen</h2>
-<app-projection-form (submitEvent)="create($event)" />
+<app-projection-form
+  [cinemaOptions]="cinemaOptions()"
+  [auditoriums]="auditoriums()"
+  [eventOptions]="eventOptions()"
+  (submitEvent)="create($event)"
+/>

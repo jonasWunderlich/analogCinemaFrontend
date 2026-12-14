@@ -6,6 +6,10 @@ import { ProjectionService } from '../projection.service';
 export class ProjectionCreateFacadeService {
   private readonly common = inject(ProjectionService);
 
+  readonly cinemaOptions$ = this.common.cinemaOptions$;
+  readonly auditoriums$ = this.common.auditoriums$;
+  readonly eventOptions$ = this.common.eventOptions$;
+
   create(projection: ProjectionCreate): void {
     this.common.create(projection);
   }

@@ -1,27 +1,94 @@
 @if (activeProjection$ | ngrxPush; as projection) {
-  <i>Kino</i>
+  <i>Vorführung</i>
   <app-overview-list-actions
     path="projection"
     [id]="projection.id"
     (deleteEvent)="delete(projection.id)"
   />
-  <h2>{{ projection?.title }}</h2>
-  <p>{{ projection?.text }}</p>
-  <h3>Film:</h3>
-  <p>
-    <strong>Beschreibung:</strong>
-    {{ projection.tmdb ? projection.tmdb : "-" }}
+  <h2>{{ projection.title }}</h2>
+  <p class="projection__when">
+    {{ projection.date | date: "fullDate" }}
+    @if (projection.character?.length) {
+      · {{ projection.character | optionLabel: options.characters }}
+    }
   </p>
-  <p>
-    <strong>TMDB:</strong>
-    {{ projection.tmdb }}
-  </p>
-  <p>
-    <strong>Geschwärzt:</strong>
-    {{ projection.black }}
-  </p>
-  <p>
-    <strong>Alias:</strong>
-    {{ projection.agent }}
-  </p>
+  @if (projection.text) {
+    <p>{{ projection.text }}</p>
+  }
+
+  <h3>Ort</h3>
+  <dl class="projection__facts">
+    @if (cinema$ | ngrxPush; as cinema) {
+      <dt>Kino</dt>
+      <dd>
+        <a [routerLink]="['/', 'cinema', cinema.id]">{{ cinema.title }}</a>
+        @if (cinema.city) {
+          <span>, {{ cinema.city }}</span>
+        }
+      </dd>
+    }
+    @if (auditorium$ | ngrxPush; as auditorium) {
+      <dt>Saal</dt>
+      <dd>
+        <a [routerLink]="['/', 'auditorium', auditorium.id]">{{
+          auditorium.title
+        }}</a>
+        <app-equipment-badges
+          [items]="auditoriumHighlights$ | ngrxPush"
+          [label]="'Ausstattung ' + auditorium.title"
+        />
+      </dd>
+    }
+    @if (event$ | ngrxPush; as event) {
+      <dt>Veranstaltung</dt>
+      <dd>
+        <a [routerLink]="['/', 'event', event.id]">{{ event.title }}</a>
+      </dd>
+    }
+  </dl>
+
+  <h3>Kopie</h3>
+  <dl class="projection__facts">
+    @if (projection.format) {
+      <dt>Format</dt>
+      <dd>{{ projection.format | optionLabel: options.formats }}</dd>
+    }
+    @if (projection.aspectRatio) {
+      <dt>Seitenverhältnis</dt>
+      <dd>{{ projection.aspectRatio | optionLabel: options.aspectRatios }}</dd>
+    }
+    @if (projection.soundFormat) {
+      <dt>Ton</dt>
+      <dd>{{ projection.soundFormat | optionLabel: options.soundFormats }}</dd>
+    }
+    @if (projection.version) {
+      <dt>Fassung</dt>
+      <dd>{{ projection.version | optionLabel: options.versions }}</dd>
+    }
+    @if (projection.printSource) {
+      <dt>Herkunft</dt>
+      <dd>{{ projection.printSource }}</dd>
+    }
+  </dl>
+
+  <h3>Film</h3>
+  <dl class="projection__facts">
+    @if (projection.tmdb) {
+      <dt>TMDB</dt>
+      <dd>
+        <a
+          target="_blank"
+          rel="noopener"
+          href="https://www.themoviedb.org/movie/{{ projection.tmdb }}"
+          >{{ projection.tmdb }}</a
+        >
+      </dd>
+    }
+    <dt>Titel geschwärzt</dt>
+    <dd>{{ projection.black ? "ja" : "nein" }}</dd>
+    @if (projection.agent) {
+      <dt>Platzhalter</dt>
+      <dd>{{ projection.agent }}</dd>
+    }
+  </dl>
 }

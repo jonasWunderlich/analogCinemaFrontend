@@ -25,6 +25,11 @@ export const routes: Routes = [
       import('./pages/cinema/cinema.routes').then((m) => m.routes),
   },
   {
+    path: 'auditorium',
+    loadChildren: () =>
+      import('./pages/auditorium/auditorium.routes').then((m) => m.routes),
+  },
+  {
     path: 'report',
     loadChildren: () =>
       import('./pages/report/report.routes').then((m) => m.routes),

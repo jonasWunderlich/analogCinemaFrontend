@@ -3,6 +3,9 @@
 @if (projection$ | ngrxPush; as projection) {
   <app-projection-form
     [inputValue]="projection"
+    [cinemaOptions]="cinemaOptions()"
+    [auditoriums]="auditoriums()"
+    [eventOptions]="eventOptions()"
     (submitEvent)="update($event)"
     (deleteEvent)="delete($event)"
   />

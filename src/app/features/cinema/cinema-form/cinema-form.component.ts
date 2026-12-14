@@ -10,12 +10,21 @@ import {
   form,
   FormField,
   FormRoot,
+  max,
+  min,
   readonly,
   required,
 } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
 import { debounceTime, distinctUntilChanged, filter, switchMap } from 'rxjs';
 import { Cinema, CinemaCreate } from 'src/app/core/_models/cinema';
+import {
+  CINEMA_ACCESSIBILITY,
+  CINEMA_AMENITIES,
+  CINEMA_STATUS,
+  CINEMA_TYPES,
+  COUNTRIES,
+} from 'src/app/core/_models/cinema-options';
 import { GenericContentFormComponent } from 'src/app/core/generics/generic-content-form.component';
 import { PositionstackService } from 'src/app/core/services/positionstack.service';
 import { postcode } from 'src/app/core/validators/postcode.validator';
@@ -24,6 +33,16 @@ import { FORM_CONTROLS } from 'src/app/shared/form';
 const CINEMA_DEFAULTS: Required<CinemaCreate> = {
   title: '',
   text: '',
+  type: '',
+  status: 'active',
+  openedYear: Number.NaN,
+  historicBuilding: false,
+  operator: '',
+  country: 'DE',
+  publicTransport: '',
+  linkTickets: '',
+  amenities: [],
+  accessibility: [],
   latitude: 0,
   longitude: 0,
   street: '',
@@ -50,6 +69,14 @@ export class CinemaFormComponent extends GenericContentFormComponent<
 > {
   private readonly ps = inject(PositionstackService);
 
+  protected readonly options = {
+    types: CINEMA_TYPES,
+    status: CINEMA_STATUS,
+    countries: COUNTRIES,
+    amenities: CINEMA_AMENITIES,
+    accessibility: CINEMA_ACCESSIBILITY,
+  };
+
   protected readonly model = this.createModel(CINEMA_DEFAULTS);
 
   protected readonly cinemaForm = form(
@@ -61,11 +88,24 @@ export class CinemaFormComponent extends GenericContentFormComponent<
       readonly(path.latitude);
       readonly(path.longitude);
       postcode(path.postcode);
+      min(path.openedYear, 1890, {
+        message: 'Bitte ein Jahr ab 1890 eingeben.',
+      });
+      max(path.openedYear, new Date().getFullYear(), {
+        message: 'Das Jahr liegt in der Zukunft.',
+      });
     },
     {
       submission: {
         action: async (field) => {
-          this.submitEvent.emit(field().value());
+          const value = field().value();
+          this.submitEvent.emit({
+            ...value,
+            // An empty number field yields NaN: store "unknown" instead.
+            openedYear: Number.isNaN(value.openedYear)
+              ? undefined
+              : value.openedYear,
+          });
         },
       },
     },

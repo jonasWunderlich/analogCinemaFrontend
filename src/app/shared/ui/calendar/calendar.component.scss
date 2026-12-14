@@ -2,22 +2,39 @@
 @import "@fullcalendar/angular/themes/classic/theme.css";
 @import "@fullcalendar/angular/themes/classic/palette.css";
 
-.fc-theme-standard td,
-.fc-theme-standard th {
-  border: 2px solid black !important;
+// Die Palette definiert ihre Variablen auf :root, das im Shadow DOM nicht greift.
+// Deshalb werden sie hier am Host aus den Design-Tokens gesetzt.
+:host {
+  --fc-classic-button: var(--color-surface);
+  --fc-classic-button-border: var(--color-line-strong);
+  --fc-classic-button-strong: var(--color-surface-muted);
+  --fc-classic-button-strong-border: var(--color-line-strong);
+  --fc-classic-button-outline: var(--color-focus);
+  --fc-classic-button-foreground: var(--color-text);
+  --fc-classic-primary: var(--color-accent);
+  --fc-classic-primary-foreground: var(--color-on-accent);
+  --fc-classic-event: var(--color-accent);
+  --fc-classic-event-contrast: var(--color-on-accent);
+  --fc-classic-highlight: var(--color-focus);
+  --fc-classic-today: var(--color-surface-muted);
+  --fc-classic-now: var(--color-accent);
+  --fc-classic-background: var(--color-surface);
+  --fc-classic-foreground: var(--color-text);
+  --fc-classic-muted-foreground: var(--color-text-muted);
+  --fc-classic-faint-foreground: var(--color-text-muted);
+  --fc-classic-faint: var(--color-surface-muted);
+  --fc-classic-muted: var(--color-surface-muted);
+  --fc-classic-strong: var(--color-line);
+  --fc-classic-border: var(--color-line);
+  --fc-classic-strong-border: var(--color-line-strong);
+
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
 }
 
-.fc-h-event {
-  background-color: black !important;
-  border: 1px solid black !important;
-  cursor: pointer;
-
-  :hover {
-    background-color: var(--link-color-hover) !important;
-    border-color: var(--link-color-hover) !important;
-  }
-}
-
+.fc-h-event,
 .fc-daygrid-event {
-  border-radius: 0 !important;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
 }

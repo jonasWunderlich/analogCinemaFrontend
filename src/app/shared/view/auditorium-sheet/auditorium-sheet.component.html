@@ -1,0 +1,13 @@
+<div class="sheet">
+  @for (section of sections(); track section.title) {
+    <section class="sheet__section">
+      <h4 class="sheet__title">{{ section.title }}</h4>
+      <dl class="sheet__rows">
+        @for (row of section.rows; track row.label) {
+          <dt>{{ row.label }}</dt>
+          <dd>{{ row.value }}</dd>
+        }
+      </dl>
+    </section>
+  }
+</div>

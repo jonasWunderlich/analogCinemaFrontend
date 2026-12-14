@@ -4,9 +4,41 @@
 
 <form [formRoot]="cinemaForm" aria-label="Kino">
   <fieldset>
-    <legend>Main</legend>
+    <legend>Allgemein</legend>
     <app-text-field label="Titel" [formField]="cinemaForm.title" />
     <app-textarea-field label="Beschreibung" [formField]="cinemaForm.text" />
+    <app-select-field
+      label="Kinotyp"
+      [options]="options.types"
+      [formField]="cinemaForm.type"
+    />
+    <app-select-field
+      label="Status"
+      [options]="options.status"
+      [formField]="cinemaForm.status"
+    />
+  </fieldset>
+
+  <fieldset>
+    <legend>Haus</legend>
+    <app-number-field
+      label="Eröffnungsjahr"
+      [formField]="cinemaForm.openedYear"
+    />
+    <app-checkbox-field
+      label="Historisches oder denkmalgeschütztes Gebäude"
+      [formField]="cinemaForm.historicBuilding"
+    />
+    <app-text-field
+      label="Betreiber"
+      hint="z. B. Verein, Familienbetrieb, Kommune"
+      [formField]="cinemaForm.operator"
+    />
+    <app-multi-select
+      label="Ausstattung des Hauses"
+      [options]="options.amenities"
+      [formField]="cinemaForm.amenities"
+    />
   </fieldset>
 
   <fieldset>
@@ -26,6 +58,16 @@
       autocomplete="address-level2"
       [formField]="cinemaForm.city"
     />
+    <app-select-field
+      label="Land"
+      [options]="options.countries"
+      [formField]="cinemaForm.country"
+    />
+    <app-text-field
+      label="Öffentlicher Nahverkehr"
+      hint="Nächste Haltestelle und Linien"
+      [formField]="cinemaForm.publicTransport"
+    />
     <app-number-field
       label="Latitude"
       hint="Wird aus der Adresse ermittelt."
@@ -35,6 +77,16 @@
       label="Longitude"
       hint="Wird aus der Adresse ermittelt."
       [formField]="cinemaForm.longitude"
+    />
+  </fieldset>
+
+  <fieldset>
+    <legend>Barrierefreiheit</legend>
+    <app-multi-select
+      label="Barrierefreiheit des Hauses"
+      hint="Hörhilfen und Rollstuhlplätze werden je Saal erfasst."
+      [options]="options.accessibility"
+      [formField]="cinemaForm.accessibility"
     />
   </fieldset>
 
@@ -58,9 +110,14 @@
       [formField]="cinemaForm.linkHomepage"
     />
     <app-text-field
-      label="Program"
+      label="Programm"
       type="url"
       [formField]="cinemaForm.linkProgram"
+    />
+    <app-text-field
+      label="Tickets"
+      type="url"
+      [formField]="cinemaForm.linkTickets"
     />
     <app-text-field
       label="Öffnungszeiten"
